@@ -10,6 +10,7 @@ export default function SpecialWishesPanel() {
 
   const onPointerMove = (e: PointerEvent<HTMLLIElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
     e.currentTarget.style.setProperty("--mx", `${x.toFixed(1)}%`);
@@ -30,7 +31,7 @@ export default function SpecialWishesPanel() {
         <ul className="special-panel__list">
           {items.map((item, index) => (
             <li
-              key={item.handle}
+              key={`${item.handle}-${index}`}
               className={`special-card special-card--${item.accent}`}
               data-active={activeIndex === index}
               style={{ animationDelay: `${250 + index * 350}ms` }}
