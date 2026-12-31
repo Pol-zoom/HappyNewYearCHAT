@@ -158,8 +158,20 @@ export default function MessageTerminal({
     const el = frameRef.current;
     if (!el || !audioDataRef) return;
 
-    const smoothed: AudioLevels = { energy: 0, bass: 0, mid: 0, treble: 0 };
-    const written: AudioLevels = { energy: -1, bass: -1, mid: -1, treble: -1 };
+    const smoothed: AudioLevels = {
+      energy: 0,
+      bass: 0,
+      mid: 0,
+      treble: 0,
+      peak: 0,
+    };
+    const written: AudioLevels = {
+      energy: -1,
+      bass: -1,
+      mid: -1,
+      treble: -1,
+      peak: -1,
+    };
     let lastTime = performance.now();
     let frameId = 0;
     let running = true;
