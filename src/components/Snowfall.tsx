@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import { CONFIG } from "../config";
 
@@ -91,5 +90,5 @@ export default function Snowfall() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="snow-canvas" />;
+  return <canvas ref={canvasRef} className="snow-canvas" aria-hidden="true" />;
 }
