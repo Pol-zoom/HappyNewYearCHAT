@@ -17,6 +17,7 @@ export const CONFIG = {
   newYear: {
     year: "2027",
     mainTitle: "HAPPY NEW YEAR",
+    subtitle: "A NEW YEAR. A NEW BEGINNING.",
     greetingTitle: "С НОВЫМ 2027 ГОДОМ!",
 
     greetingText: [
@@ -24,7 +25,7 @@ export const CONFIG = {
       "Пусть смелые задумки перестанут быть заметками в телефоне и превратятся в живые проекты и победы.",
       "Пусть рядом будут самые надёжные люди",
       "Пусть каждый новый день приносит ощущение что всё идёт как по маслу.",
-      "Будьте счасливы в новом году!"
+      "Будьте счасливы в новом году!",
     ],
 
     specialTitle: "ОСОБЫЕ ПОЖЕЛАНИЯ",
@@ -45,25 +46,25 @@ export const CONFIG = {
         text: "Так ну что ребятки с новым годом, год был вообще не вайб, будем ждать и молится что некст год будет полегче, всех люблю (даже скопеля) пасиба за катки в кс, аналитику, стримы, и просто настроение Растите большие, не болейте и не тильтуйте",
       },
       {
-        handle:" Lina",
+        handle: "Lina",
         accent: "purple",
-        text: "и помните ребята  сначала мажем жопу вазилином а потом мирамистином"
-      }
+        text: "и помните ребята сначала мажем жопу вазилином а потом мирамистином",
+      },
     ] satisfies readonly SpecialWishItem[],
 
-    finalMessage:
-      "Пусть 2027 год станет легче чем прошлые года!",
-
+    finalMessage: "Пусть 2027 год станет легче чем прошлые года!",
+    signature: "CREATED BY Pol_zoom",
 
     sequenceInterval: 10500,
     finalDelay: 5500,
   },
-music: {
-  title: "NIGHTWALKER",
-  artist: "brndoom, .languor",
-  file: `${import.meta.env.BASE_URL}sounds/music.mp3`,
-  initialVolume: 0.65,
-},
+
+  music: {
+    title: "NIGHTWALKER",
+    artist: "brndoom, .languor",
+    file: `${import.meta.env.BASE_URL}sounds/music.mp3`,
+    initialVolume: 0.65,
+  },
 
   ui: {
     loadingText: "INITIALIZING EXPERIENCE",
