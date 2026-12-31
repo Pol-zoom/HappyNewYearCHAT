@@ -22,7 +22,7 @@ export default function MusicPlayer({
     <section className="music-player" aria-label={CONFIG.music.title}>
       <audio
         ref={audioRef}
-        src={`${import.meta.env.BASE_URL}${CONFIG.music.file}`}
+        src={CONFIG.music.file}
         preload="auto"
         loop
       />
