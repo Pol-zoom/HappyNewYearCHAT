@@ -31,7 +31,13 @@ export default function Fireworks({ trigger }: FireworksProps) {
     let height = 0;
     let animation = 0;
     let particles: Particle[] = [];
-    let rockets: { x: number; y: number; targetY: number; speed: number; color: string }[] = [];
+    let rockets: {
+      x: number;
+      y: number;
+      targetY: number;
+      speed: number;
+      color: string;
+    }[] = [];
     const launchTimers: number[] = [];
 
     const colors = [
