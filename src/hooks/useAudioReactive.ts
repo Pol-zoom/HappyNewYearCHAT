@@ -35,9 +35,11 @@ export function useAudioReactive() {
     try {
       const AudioContextClass =
         window.AudioContext ||
-        (window as typeof window & {
-          webkitAudioContext?: typeof AudioContext;
-        }).webkitAudioContext;
+        (
+          window as typeof window & {
+            webkitAudioContext?: typeof AudioContext;
+          }
+        ).webkitAudioContext;
 
       if (!AudioContextClass) {
         throw new Error("Web Audio API не поддерживается.");
