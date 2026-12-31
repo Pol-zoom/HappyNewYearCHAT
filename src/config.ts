@@ -48,15 +48,15 @@ export const CONFIG = {
       {
         handle: "Lina",
         accent: "purple",
-        text: "и помните ребята сначала мажем жопу вазилином а потом мирамистином",
+        text: "и помните ребята  сначала мажем жопу вазилином а потом мирамистином",
       },
     ] satisfies readonly SpecialWishItem[],
 
     finalMessage: "Пусть 2027 год станет легче чем прошлые года!",
     signature: "CREATED BY Pol_zoom",
 
-    sequenceInterval: 10500,
-    finalDelay: 5500,
+    sequenceInterval: 7500,
+    finalDelay: 4000,
   },
 
   music: {
@@ -72,7 +72,6 @@ export const CONFIG = {
     messageLabel: "INCOMING TRANSMISSION",
     statusOnline: "SYSTEM ONLINE",
     startButton: "ПОЛУЧИТЬ ПОЗДРАВЛЕНИЕ",
-    skipButton: "ПРОПУСТИТЬ",
     soundOn: "SOUND ON",
     soundOff: "SOUND OFF",
     restartButton: "ПОВТОРИТЬ",
