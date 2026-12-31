@@ -101,12 +101,5 @@ export default function MatrixRain({ audioDataRef }: MatrixRainProps) {
 
   if (!CONFIG.effects.matrixEnabled) return null;
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="matrix-canvas"
-      aria-hidden="true"
-      style={{ opacity: CONFIG.effects.matrixOpacity }}
-    />
-  );
+  return <canvas ref={canvasRef} className="matrix-canvas" aria-hidden="true" />;
 }
