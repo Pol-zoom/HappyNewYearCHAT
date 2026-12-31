@@ -73,7 +73,6 @@ export default function NeonPanel({
 
   return (
     <div className={`neon-stack ${started ? "revealed" : ""}`}>
-      {/* РАМКА 1: Заголовок и год */}
       <section className="neon-frame neon-frame--hero" aria-label={CONFIG.newYear.mainTitle}>
         <div className="panel-glow" />
         <div className="panel-border" />
@@ -119,7 +118,6 @@ export default function NeonPanel({
         <div className="panel-corner corner-br" />
       </section>
 
-      {/* РАМКА 2: Поток, прогресс и кнопки */}
       <section className="neon-frame neon-frame--stream" aria-label="Поток поздравления">
         <div className="panel-border" />
 
