@@ -1989,3 +1989,44 @@ input:focus-visible,
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 }
+html,
+body,
+#root {
+  height: auto;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+.app {
+  min-height: 100dvh;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.matrix-canvas,
+.snow-canvas,
+.fireworks-canvas,
+.audio-reactive-background,
+.app__ambient,
+.app__grid,
+.app__vignette,
+.panel-glow,
+.panel-border,
+.panel-corner,
+.panel-scanline {
+  pointer-events: none;
+}
+
+.app__content,
+.app__stage-split,
+.neon-stack,
+.neon-frame,
+.neon-frame__content,
+.msg-terminal,
+.msg-terminal__frame,
+.msg-terminal__body {
+  overscroll-behavior: auto;
+  touch-action: auto;
+}
