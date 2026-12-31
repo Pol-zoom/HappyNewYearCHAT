@@ -33,13 +33,13 @@ const AUDIO_KEYS: ReadonlyArray<keyof AudioLevels> = [
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function getCharDelay(char: string): number {
-  if (char === "." || char === "!" || char === "?" || char === "…") return 260;
-  if (char === "\n") return 200;
+  if (char === "." || char === "!" || char === "?" || char === "…") return 190;
+  if (char === "\n") return 150;
   if (char === "," || char === ";" || char === ":" || char === "—" || char === "–") {
-    return 135;
+    return 95;
   }
-  if (char === " ") return 42;
-  return 30;
+  if (char === " ") return 30;
+  return 22;
 }
 
 function clamp01(value: number): number {
@@ -119,7 +119,7 @@ export default function MessageTerminal({
 
     let idx = 0;
     let elapsed = 0;
-    let nextDelay = 220;
+    let nextDelay = 150;
     let lastTime = performance.now();
     let frameId = 0;
     let cancelled = false;
