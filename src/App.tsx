@@ -63,12 +63,14 @@ export default function App() {
     bass: 0,
     mid: 0,
     treble: 0,
+    peak: 0,
   });
   const writtenAudioRef = useRef<AudioLevels>({
     energy: -1,
     bass: -1,
     mid: -1,
     treble: -1,
+    peak: -1,
   });
 
   const [fireworksTrigger, setFireworksTrigger] = useState(0);
@@ -86,9 +88,7 @@ export default function App() {
   }, [music.ensurePlaying, music.togglePlay]);
 
   const celebrate = useCallback(() => {
-    Promise.resolve(ensurePlayingRef.current()).catch(() => {
-      // Ошибки автовоспроизведения обрабатываются внутри useAudioReactive
-    });
+    Promise.resolve(ensurePlayingRef.current()).catch(() => {});
 
     const now = performance.now();
     if (now - lastCelebrateAtRef.current < CELEBRATE_COOLDOWN_MS) return;
@@ -96,12 +96,13 @@ export default function App() {
     setFireworksTrigger((value) => value + 1);
   }, []);
 
-  // Плавная синхронизация аудио-переменных для фона и матрицы с затуханием при паузе
   useEffect(() => {
     const el = appRef.current;
     if (!el) return;
 
     if (prefersReducedMotion) {
+      smoothedAudioRef.current.peak = 0;
+      writtenAudioRef.current.peak = 0;
       for (const key of AUDIO_KEYS) {
         smoothedAudioRef.current[key] = 0;
         writtenAudioRef.current[key] = 0;
@@ -178,7 +179,6 @@ export default function App() {
     };
   }, [music.isPlaying, music.levelsRef, prefersReducedMotion]);
 
-  // На узких экранах мягко подкручиваем к появившейся панели особых пожеланий
   useEffect(() => {
     if (!isFinished) return;
     if (!window.matchMedia(MOBILE_STACK_QUERY).matches) return;
@@ -193,7 +193,6 @@ export default function App() {
     return () => window.clearTimeout(timerId);
   }, [isFinished, prefersReducedMotion]);
 
-  // Горячие клавиши: M — музыка, F — салют (работают в любой раскладке)
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
