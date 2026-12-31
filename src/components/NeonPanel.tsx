@@ -53,12 +53,6 @@ export default function NeonPanel({
     onCelebrate();
   };
 
-  const skip = () => {
-    setCurrentWish(total - 1);
-    setFinished(true);
-    onCelebrate();
-  };
-
   const restart = () => {
     setStarted(false);
     setCurrentWish(-1);
@@ -157,13 +151,6 @@ export default function NeonPanel({
                 <span className="button-icon">✦</span>
                 {CONFIG.ui.startButton}
                 <span className="button-arrow">↗</span>
-              </button>
-            )}
-
-            {started && !finished && (
-              <button type="button" className="skip-button" onClick={skip}>
-                {CONFIG.ui.skipButton}
-                <span>↗</span>
               </button>
             )}
 
