@@ -3,10 +3,29 @@ import type { RefObject } from "react";
 import { Visualizer } from "threejs-visualisers";
 import { CONFIG } from "../config";
 
+type VisualizerOptions = NonNullable<ConstructorParameters<typeof Visualizer>[1]>;
+type VisualizerTheme = NonNullable<VisualizerOptions["theme"]>;
+
 interface Props {
   analyserRef: RefObject<AnalyserNode | null>;
-  theme?: string;
+  theme?: VisualizerTheme;
   fps?: number;
+}
+
+function cleanupVisualizer(instance: object): void {
+  if ("destroy" in instance && typeof instance.destroy === "function") {
+    instance.destroy.call(instance);
+    return;
+  }
+
+  if ("dispose" in instance && typeof instance.dispose === "function") {
+    instance.dispose.call(instance);
+    return;
+  }
+
+  if ("stop" in instance && typeof instance.stop === "function") {
+    instance.stop.call(instance);
+  }
 }
 
 export default function ThreeVisualizerBackground({
@@ -32,7 +51,7 @@ export default function ThreeVisualizerBackground({
     });
 
     return () => {
-      visualizer.destroy?.();
+      cleanupVisualizer(visualizer);
     };
   }, [analyserRef, theme, fps]);
 
@@ -45,4 +64,4 @@ export default function ThreeVisualizerBackground({
       aria-hidden="true"
     />
   );
-}   
+}
